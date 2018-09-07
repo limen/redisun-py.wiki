@@ -19,5 +19,5 @@ At last, we need to make sure what the Python client should do
 + decode bytes to string (optional, default yes)
 + decode hash in format of list to dict (optional, default yes)
 + decode zset in format of list to dict (optional, default yes)
-+ transfer integer string returned by TTL, ZRANK to integer 
-+ transfer float string returned by ZSCORE to float 
++ transform integer string returned by TTL, ZRANK to integer 
++ transform float string returned by ZSCORE to float 
