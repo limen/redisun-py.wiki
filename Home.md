@@ -13,3 +13,11 @@ Then we need to make sure what the lua scripts should return
 + the key to manipulate
 + a code that indicates manipulation status (likes http status code), such as ok or error happened
 + the returned value if the command is compatible with the key's type   
+
+At last, we need to make sure what the Python client should do
+
++ decode bytes to string (optional, default yes)
++ decode hash in format of list to dict (optional, default yes)
++ decode zset in format of list to dict (optional, default yes)
++ transfer integer string returned by TTL, ZRANK to integer 
++ transfer float string returned by ZSCORE to float 
