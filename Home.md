@@ -12,7 +12,7 @@ Then we need to make sure what the lua scripts should return
 
 + the key to manipulate
 + a code that indicates manipulation status (likes http status code), such as ok or error happened
-+ the returned value if the command is compatible with the key's type   
++ the return value of the command if it is compatible with the key's type   
 
 At last, we need to make sure what the Python client should do
 
