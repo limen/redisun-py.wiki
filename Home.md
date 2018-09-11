@@ -21,3 +21,9 @@ At last, we need to make sure what the Python client should do
 + decode zset in format of list to dict (optional, default yes)
 + transform integer string returned by TTL, ZRANK to integer 
 + transform float string returned by ZSCORE to float 
+
+### Manipulation status codes
+
++ 0 - Everything is OK
++ 1 - Command not compatible with key's type
++ 2 - Redis server error 
