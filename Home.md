@@ -27,3 +27,4 @@ At last, we need to make sure what the Python client should do
 + 0 - Everything is OK
 + 1 - Command not compatible with key's type
 + 2 - Redis server error 
++ 3 - Existance not satisfied
