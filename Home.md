@@ -81,6 +81,13 @@ Create multiple keys with a value and modify the keys' ttl if wanted.
 
 Default to keep current ttl. 
 
+**Returns**
+
++ ok keys - a list contains the keys create successfully
++ ok keys value - a dict holds the Redis command return of the ok keys
++ failed keys status - a dict holds the status codes of the failed keys
++ failed keys hint - a dict holds NOT OK messages returned by Redis after execute commands on keys 
+
 ### create_nx
 
 Similar to **create** with feature to create only if the key **not** already exists. 
@@ -93,21 +100,47 @@ Similar to **create** with feature to create only if the key already exists.
 
 Retrieve the first existed key among the query keys.
 
+**Returns**  None if existed key not found, else
+
++ key
++ value
++ ttl if wanted
+
+
 ### last
 
 Retrieve the last existed key among the query keys.
+
+**Returns** Same as **first**
+
+### randone
+
+Retrieve one randomly from the exsited keys.
+
+**Returns** Same as **first**
 
 ### all
 
 Retrieve all existed keys among the query keys.
 
+**Returns** Similar to **create**
+
 ### getset_one
 
 Get a key's current value and set it with a new value. 
 
+**Returns**
+
++ key
++ status code
++ value
++ error msg 
+
 ### getset_all
 
 Get keys's current values and set them with a new value. 
+
+**Returns** Similar to **create**
 
 ## Call Redis native commands
 
