@@ -54,13 +54,13 @@ Use where('id', 1) to make query key 'user:1:score'
 
 Use where_in('id', [1,2]) to make query keys 'user:1:score' and 'user:2:score'
 
-QueryBuilder also support multiple dynamic fields. For example
+QueryBuilder also supports multiple dynamic fields. For example
 
 + all fields: ['greeting', 'username', 'date']
 + dynamic fields: ['username', 'date']
 + delimiter: ':'
 
-where('username', 'Alice').where_in('date', ['0901', '0902']) would produce two keys
+where('username', 'Alice').where_in('date', ['0901', '0902']) would produce four keys
 
 + greeting:Alice:0901
 + greeting:Alice:0902
