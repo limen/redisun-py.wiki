@@ -22,9 +22,53 @@ At last, we need to make sure what the Python client should do
 + transform integer string returned by TTL, ZRANK to integer 
 + transform float string returned by ZSCORE to float 
 
-### Manipulation status codes
+## Manipulation status codes
 
 + 0 - Everything is OK
 + 1 - Command not compatible with key's type
 + 2 - Redis server error 
 + 3 - Existence not satisfied
+
+## How to query
+
+Let's start with introducing **QueryBuilder** who takes the job to compose query keys for you.
+
+QueryBuilder has three properties
+
++ all fields, ['user','id','score'] e.g.
++ dynamic fields, ['id'] e.g.
++ delimiter, ':' e.g.
+
+Support two methods to bind value(s) with dynamic field
+
++ where(field, value)
++ where_in(field, values)
+
+Take the example above to explain how to make query keys
+
+### where - bind single value to a dynamic field
+
+Use where('id', 1) to make query key 'user:1:score' 
+
+### where_in - bind multiple values to a dynamic fields
+
+Use where_in('id', [1,2]) to make query keys 'user:1:score' and 'user:2:score'
+
+QueryBuilder also support multiple dynamic fields. For example
+
++ all fields: ['greeting', 'username', 'date']
++ dynamic fields: ['username', 'date']
++ delimiter: ':'
+
+where('username', 'Alice').where_in('date', ['0901', '0902']) would produce two keys
+
++ greeting:Alice:0901
++ greeting:Alice:0902
+
+where_in('username', ['Alice', 'Bob']).where_in('date', ['0901', '0902']) would produce two keys
+
++ greeting:Alice:0901
++ greeting:Alice:0902
++ greeting:Bob:0901
++ greeting:Bob:0902
+
