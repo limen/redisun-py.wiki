@@ -90,11 +90,15 @@ Default to keep current ttl.
 
 ### create_nx
 
-Similar to **create** with feature to create only if the key **not** already exists. 
+Create only if the key **not** already exists.
+
+**Returns** Same as **create**
 
 ### create_xx
 
-Similar to **create** with feature to create only if the key already exists. 
+Create only if the key already exists.
+
+**Retuens** same as **create**  
 
 ### first
 
