@@ -60,12 +60,12 @@ QueryBuilder also supports multiple dynamic fields. For example
 + dynamic fields: ['username', 'date']
 + delimiter: ':'
 
-where('username', 'Alice').where_in('date', ['0901', '0902']) would produce four keys
+where('username', 'Alice').where_in('date', ['0901', '0902']) would produce two keys
 
 + greeting:Alice:0901
 + greeting:Alice:0902
 
-where_in('username', ['Alice', 'Bob']).where_in('date', ['0901', '0902']) would produce two keys
+where_in('username', ['Alice', 'Bob']).where_in('date', ['0901', '0902']) would produce four keys
 
 + greeting:Alice:0901
 + greeting:Alice:0902
