@@ -77,21 +77,39 @@ where_in('username', ['Alice', 'Bob']).where_in('date', ['0901', '0902']) would 
 
 ### create
 
+Create multiple keys with a value and modify the keys' ttl if wanted.
+
+Default to keep current ttl. 
+
 ### create_nx
+
+Similar to **create** with feature to create only if the key **not** already exists. 
 
 ### create_xx
 
+Similar to **create** with feature to create only if the key already exists. 
+
 ### first
+
+Retrieve the first existed key among the query keys.
 
 ### last
 
+Retrieve the last existed key among the query keys.
+
 ### all
+
+Retrieve all existed keys among the query keys.
 
 ### getset_one
 
+Get a key's current value and set it with a new value. 
+
 ### getset_all
+
+Get keys's current values and set them with a new value. 
 
 ## Call Redis native commands
 
-Native commands would be passed to Redis server transparently with the first query key as the first parameter. 
+Calling unwrapped commands would invoke Redis client directly with the first query key as the target key. 
 
