@@ -12,17 +12,18 @@ Then we need to make sure what the lua scripts should return
 
 + the key to manipulate
 + a code that indicates manipulation status (likes http status code), such as ok or error happened
-+ the return value of the command if it is compatible with the key's type   
++ the return value of the command if it is compatible with the key's type
++ the error message if encounter any unexpected error    
 
 At last, we need to make sure what the Python client should do
 
-+ decode bytes to string (optional, default yes)
-+ decode hash in format of list to dict (optional, default yes)
-+ decode zset in format of list to dict (optional, default yes)
++ decode bytes to string
++ decode hash in format of list to dict
++ decode zset in format of list to dict
 + transform integer string returned by TTL, ZRANK to integer 
 + transform float string returned by ZSCORE to float 
 
-## Manipulation status codes
+## Status codes
 
 + 0 - Everything is OK
 + 1 - Command not compatible with key's type
@@ -71,4 +72,26 @@ where_in('username', ['Alice', 'Bob']).where_in('date', ['0901', '0902']) would 
 + greeting:Alice:0902
 + greeting:Bob:0901
 + greeting:Bob:0902
+
+## Wrapped Redis commands
+
+### create
+
+### create_nx
+
+### create_xx
+
+### first
+
+### last
+
+### all
+
+### getset_one
+
+### getset_all
+
+## Call Redis native commands
+
+Native commands would be passed to Redis server transparently with the first query key as the first parameter. 
 
